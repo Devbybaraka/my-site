@@ -264,7 +264,7 @@
       targetY = event.clientY;
       dot.style.transform = 'translate(' + targetX + 'px,' + targetY + 'px)';
 
-      var interactive = event.target.closest('a, button, input, textarea, select, .card');
+      var interactive = event.target.closest('a, button, .card');
       cursor.classList.toggle('is-hover', Boolean(interactive));
     });
 
@@ -300,78 +300,4 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ── Contact form ──────────────────────────────────────────────────────── */
-  var form = document.getElementById('contactForm');
-  var status = document.getElementById('formStatus');
-
-  function setError(name, message) {
-    var input = form.elements[name];
-    if (!input) return;
-    var field = input.closest('.field');
-    var error = form.querySelector('[data-error-for="' + name + '"]');
-    if (field) field.classList.toggle('has-error', Boolean(message));
-    if (error) error.textContent = message || '';
-  }
-
-  if (form) {
-    ['name', 'email', 'message'].forEach(function (name) {
-      var input = form.elements[name];
-      if (input) {
-        input.addEventListener('input', function () {
-          setError(name, '');
-          if (status) status.textContent = '';
-        });
-      }
-    });
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var budget = form.elements.budget.value;
-      var message = form.elements.message.value.trim();
-      var valid = true;
-
-      if (name.length < 2) {
-        setError('name', 'Please tell me your name.');
-        valid = false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        setError('email', 'Please enter a valid email address.');
-        valid = false;
-      }
-      if (message.length < 10) {
-        setError('message', 'A sentence or two is plenty — at least 10 characters.');
-        valid = false;
-      }
-      if (!valid) {
-        var firstInvalid = form.querySelector('.has-error input, .has-error textarea');
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-
-      var subject = 'New project enquiry — ' + name;
-      var body = [
-        'Name: ' + name,
-        'Email: ' + email,
-        budget ? 'Budget: ' + budget : null,
-        '',
-        message
-      ]
-        .filter(function (line) {
-          return line !== null;
-        })
-        .join('\n');
-
-      window.location.href =
-        'mailto:devbybaraka@gmail.com?subject=' +
-        encodeURIComponent(subject) +
-        '&body=' +
-        encodeURIComponent(body);
-
-      if (status) {
-        status.textContent = 'Opening your email app — if nothing happens, write to devbybaraka@gmail.com.';
-      }
-    });
-  }
 })();

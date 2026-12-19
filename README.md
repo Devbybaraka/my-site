@@ -21,15 +21,16 @@ Cloudflare Pages — all work as is).
 | --- | --- |
 | `index.html` | All content and section structure |
 | `styles.css` | Design tokens, dark/light themes, layout, motion |
-| `script.js` | Theme toggle, menu, scroll reveals, counters, filters, form |
+| `script.js` | Theme toggle, menu, scroll reveals, counters, filters |
 | `favicon.svg` | Monogram favicon |
 
 ## Make it yours
 
 1. **Identity** — search `Newton Baraka` in `index.html` and the title/meta tags.
-2. **Contact** — replace every `hello@devbybaraka.com` (also in `script.js`, in
-   the mailto handler). The form validates and opens the visitor's mail client;
-   it does not need a backend.
+2. **Contact** — the contact section links to WhatsApp
+   (`wa.me/254182682618`) and `mailto:devbybaraka@gmail.com`. Update both
+   links in `index.html`; the menu and socials also have mailto links you can
+   change to match.
 3. **Socials** — the GitHub link is real; update the LinkedIn URL or remove it.
 4. **Work** — the six project cards are editable demo content: title,
    description, tags, metric and the `data-tags` value that drives the filters
