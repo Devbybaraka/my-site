@@ -28,7 +28,7 @@ Cloudflare Pages — all work as is).
 
 1. **Identity** — search `Newton Baraka` in `index.html` and the title/meta tags.
 2. **Contact** — the contact section links to WhatsApp
-   (`wa.me/254182682618`) and `mailto:devbybaraka@gmail.com`. Update both
+   (`wa.me/254182782718`) and `mailto:devbybaraka@gmail.com`. Update both
    links in `index.html`; the menu and socials also have mailto links you can
    change to match.
 3. **Socials** — the GitHub link is real; update the LinkedIn URL or remove it.

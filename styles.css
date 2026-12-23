@@ -1583,6 +1583,12 @@ ol {
   fill: currentColor;
   stroke: none;
 }
+.contact__number {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-align: center;
+}
 .contact__hint {
   font-size: 0.82rem;
   line-height: 1.55;
